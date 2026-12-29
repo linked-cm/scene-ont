@@ -1,0 +1,100 @@
+{
+  "name": "@linked.cm/scene-ont",
+  "description": "The vocabulary of 3D scene effects for Linked apps: effect frames, peer rules, fixed prop values, effect settings, sub-effects, effects, ready looks, look entries, and sample scenes.",
+  "author": {
+    "name": "Semantu"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/linked-cm/scene-ont.git"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "version": "0.0.0",
+  "linked": {
+    "kind": "ontology"
+  },
+  "type": "module",
+  "main": "./lib/esm/index.js",
+  "module": "./lib/esm/index.js",
+  "types": "./lib/esm/index.d.ts",
+  "license": "MIT",
+  "files": [
+    "lib",
+    "src",
+    "CHANGELOG.md",
+    "LICENSE",
+    "README.md"
+  ],
+  "sideEffects": [
+    "./src/index.ts",
+    "./lib/esm/index.js",
+    "./src/package.ts",
+    "./lib/esm/package.js",
+    "./src/ontologies/index.ts",
+    "./lib/esm/ontologies/index.js"
+  ],
+  "scripts": {
+    "start": "linked dev",
+    "build": "linked build",
+    "typecheck": "tsc -p tsconfig-esm.json --noEmit",
+    "test": "vitest run",
+    "check:pack": "node scripts/check-pack.mjs",
+    "check:boundaries": "node scripts/check-boundaries.mjs",
+    "generate:turtle": "node scripts/generate-turtle.mjs"
+  },
+  "keywords": [
+    "linked",
+    "linked data",
+    "semantic web",
+    "scene",
+    "3d",
+    "effects",
+    "ontology"
+  ],
+  "exports": {
+    ".": {
+      "types": "./lib/esm/index.d.ts",
+      "development": "./src/index.ts",
+      "import": "./lib/esm/index.js"
+    },
+    "./package": {
+      "types": "./lib/esm/package.d.ts",
+      "development": "./src/package.ts",
+      "import": "./lib/esm/package.js"
+    },
+    "./ontologies/scene": {
+      "types": "./lib/esm/ontologies/scene.d.ts",
+      "development": "./src/ontologies/scene.ts",
+      "import": "./lib/esm/ontologies/scene.js"
+    },
+    "./ontologies/index": {
+      "types": "./lib/esm/ontologies/index.d.ts",
+      "development": "./src/ontologies/index.ts",
+      "import": "./lib/esm/ontologies/index.js"
+    },
+    "./turtle": {
+      "types": "./lib/esm/turtle.d.ts",
+      "development": "./src/turtle.ts",
+      "import": "./lib/esm/turtle.js"
+    }
+  },
+  "dependencies": {
+    "@_linked/core": "^3.0.0"
+  },
+  "devDependencies": {
+    "@_linked/cli": "^2.0.1",
+    "@changesets/changelog-github": "^1.0.0",
+    "@changesets/cli": "^3.0.0",
+    "@types/node": "^22.13.14",
+    "n3": "^1.26.0",
+    "typescript": "^5.7.3",
+    "vitest": "^2.1.9"
+  },
+  "linkedOntologies": {
+    "scene": {
+      "namespace": "https://linked.cm/ont/scene/"
+    }
+  }
+}

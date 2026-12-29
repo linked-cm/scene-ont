@@ -1,0 +1,120 @@
+@prefix scene: <https://linked.cm/ont/scene/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+
+# The scene ontology: classes and properties for declared 3D scene effects,
+# effect frames, peer rules, fixed prop values, editable settings, sub-effects,
+# ready looks, look entries, and the shared offscreen sample scene.
+#
+# Shapes live under https://linked.cm/shape/scene/ in @linked.cm/scene.
+# No app, person, or internal tool is named here.
+
+<https://linked.cm/ont/scene/> a owl:Ontology ;
+  rdfs:label "Scene"@en ;
+  rdfs:comment "The vocabulary of 3D scene effects for Linked apps: effect frames, peer rules, fixed prop values, effect settings, sub-effects, effects, ready looks, look entries, and sample scenes."@en ;
+  vann:preferredNamespacePrefix "scene" ;
+  vann:preferredNamespaceUri "https://linked.cm/ont/scene/" .
+
+# ══ CLASSES ══════════════════════════════════════════════════════════════════
+
+scene:SceneEffect a rdfs:Class ; rdfs:label "Scene effect"@en ;
+  rdfs:comment "A camera or image effect declared with its stage, frame, component import, frame-time warning limit, strength setting, and editable controls."@en .
+scene:SceneEffectFrame a rdfs:Class ; rdfs:label "Scene effect frame"@en ;
+  rdfs:comment "The shared wrapper component that runs declared scene effects around the finished scene picture, mounted when the first effect turns on."@en .
+scene:SceneEffectPeer a rdfs:Class ; rdfs:label "Scene effect peer"@en ;
+  rdfs:comment "A peer package name and semver version range required before an effect or effect frame can run."@en .
+scene:SceneEffectPropValue a rdfs:Class ; rdfs:label "Scene effect prop value"@en ;
+  rdfs:comment "A fixed JSX prop name and literal or expression value passed to an effect, sub-effect, or effect frame."@en .
+scene:SceneEffectSample a rdfs:Class ; rdfs:label "Scene effect sample"@en ;
+  rdfs:comment "The shared offscreen sample scene configuration used to render preview thumbnails for declared effects."@en .
+scene:SceneEffectSetting a rdfs:Class ; rdfs:label "Scene effect setting"@en ;
+  rdfs:comment "One editable numeric control belonging to a declared scene effect, with its range, default, step, and target JSX prop."@en .
+scene:SceneLook a rdfs:Class ; rdfs:label "Scene look"@en ;
+  rdfs:comment "A named preset grouping concrete effect setting values; matched from active values rather than stored as a name."@en .
+scene:SceneLookEntry a rdfs:Class ; rdfs:label "Scene look entry"@en ;
+  rdfs:comment "One effect, setting key, and numeric value entry inside a declared scene look."@en .
+scene:SceneSubEffect a rdfs:Class ; rdfs:label "Scene sub-effect"@en ;
+  rdfs:comment "One ordered component rendered inside a multi-component scene effect."@en .
+
+# ══ PROPERTIES ═══════════════════════════════════════════════════════════════
+
+scene:componentName a rdf:Property ; rdfs:label "component name"@en ;
+  rdfs:comment "The React component identifier imported for an effect, sub-effect, or effect frame."@en .
+scene:depth a rdf:Property ; rdfs:label "depth"@en ;
+  rdfs:comment "The control depth tier indicating whether a setting appears in simple or advanced controls."@en .
+scene:effectStage a rdf:Property ; rdfs:label "effect stage"@en ;
+  rdfs:comment "The fixed pipeline stage where an effect runs (depth, light, colour, or edges)."@en .
+scene:fixedProp a rdf:Property ; rdfs:label "fixed prop"@en ;
+  rdfs:comment "A fixed prop value passed whenever an effect, sub-effect, or effect frame is rendered."@en .
+scene:fromPackage a rdf:Property ; rdfs:label "from package"@en ;
+  rdfs:comment "The npm package name or relative module path from which a component is imported."@en .
+scene:hasEffectSetting a rdf:Property ; rdfs:label "has effect setting"@en ;
+  rdfs:comment "Links a scene effect to an editable setting control it exposes."@en .
+scene:hasLookEntry a rdf:Property ; rdfs:label "has look entry"@en ;
+  rdfs:comment "Links a scene look to one effect setting entry included in the look."@en .
+scene:heavyBudgetMs a rdf:Property ; rdfs:label "heavy budget (ms)"@en ;
+  rdfs:comment "The frame-time warning limit in milliseconds above which an effect is marked heavy when measured."@en .
+scene:importKind a rdf:Property ; rdfs:label "import kind"@en ;
+  rdfs:comment "Whether an effect component is imported as a named export or a default export."@en .
+scene:isAnimated a rdf:Property ; rdfs:label "is animated"@en ;
+  rdfs:comment "True when an effect changes over time on its own and needs continuous animation handling."@en .
+scene:isStrength a rdf:Property ; rdfs:label "is strength"@en ;
+  rdfs:comment "True on the setting that acts as an effect's primary strength control."@en .
+scene:licence a rdf:Property ; rdfs:label "licence"@en ;
+  rdfs:comment "The SPDX licence identifier declared for an effect package or module."@en .
+scene:lookEffect a rdf:Property ; rdfs:label "look effect"@en ;
+  rdfs:comment "The scene effect IRI targeted by a look entry."@en .
+scene:maker a rdf:Property ; rdfs:label "maker"@en ;
+  rdfs:comment "The optional publisher or organisation name credited for a declared effect."@en .
+scene:offValue a rdf:Property ; rdfs:label "off value"@en ;
+  rdfs:comment "The numeric value at which an effect or setting has no visible effect."@en .
+scene:packagePermission a rdf:Property ; rdfs:label "package permission"@en ;
+  rdfs:comment "The host permission action name required to install or remove an effect frame's package."@en .
+scene:packageReason a rdf:Property ; rdfs:label "package reason"@en ;
+  rdfs:comment "A plain one-line explanation of why an effect frame needs its package installed."@en .
+scene:packageVersion a rdf:Property ; rdfs:label "package version"@en ;
+  rdfs:comment "The optional version string of the package supplying a declared effect."@en .
+scene:peerPackage a rdf:Property ; rdfs:label "peer package"@en ;
+  rdfs:comment "The npm package name checked by a peer dependency rule."@en .
+scene:peerRange a rdf:Property ; rdfs:label "peer range"@en ;
+  rdfs:comment "The npm semver range required for a peer dependency rule."@en .
+scene:requiresPeer a rdf:Property ; rdfs:label "requires peer"@en ;
+  rdfs:comment "Links an effect or effect frame to a peer dependency rule that must be satisfied."@en .
+scene:sampleBackground a rdf:Property ; rdfs:label "sample background"@en ;
+  rdfs:comment "The background colour string used when rendering the shared sample scene."@en .
+scene:sampleCameraFov a rdf:Property ; rdfs:label "sample camera field of view"@en ;
+  rdfs:comment "The vertical field of view in degrees for the shared sample scene camera."@en .
+scene:sampleCameraPosition a rdf:Property ; rdfs:label "sample camera position"@en ;
+  rdfs:comment "The comma-separated x,y,z camera position for the shared sample scene."@en .
+scene:sampleHeight a rdf:Property ; rdfs:label "sample height"@en ;
+  rdfs:comment "The height in pixels of the offscreen shared sample scene canvas."@en .
+scene:sampleWidth a rdf:Property ; rdfs:label "sample width"@en ;
+  rdfs:comment "The width in pixels of the offscreen shared sample scene canvas."@en .
+scene:settingKey a rdf:Property ; rdfs:label "setting key"@en ;
+  rdfs:comment "The stable key identifying an editable setting within a scene effect."@en .
+scene:stepSize a rdf:Property ; rdfs:label "step size"@en ;
+  rdfs:comment "The positive numeric increment used when adjusting an effect setting."@en .
+scene:strengthKey a rdf:Property ; rdfs:label "strength key"@en ;
+  rdfs:comment "The setting key of the control that governs an effect's overall strength."@en .
+scene:subEffect a rdf:Property ; rdfs:label "sub-effect"@en ;
+  rdfs:comment "Links a composite scene effect to an ordered sub-effect component it renders."@en .
+scene:targetComponent a rdf:Property ; rdfs:label "target component"@en ;
+  rdfs:comment "The specific sub-effect component name receiving a setting's JSX prop when an effect has multiple sub-effects."@en .
+scene:theirProp a rdf:Property ; rdfs:label "target JSX prop"@en ;
+  rdfs:comment "The JSX prop name written on the effect, sub-effect, or frame component."@en .
+scene:trailingComponent a rdf:Property ; rdfs:label "trailing component"@en ;
+  rdfs:comment "An optional component rendered last inside an effect frame after all active effects."@en .
+scene:trailingFromPackage a rdf:Property ; rdfs:label "trailing from package"@en ;
+  rdfs:comment "The npm package name or module path supplying an effect frame's trailing component."@en .
+scene:trailingProp a rdf:Property ; rdfs:label "trailing prop"@en ;
+  rdfs:comment "A fixed prop value passed to an effect frame's trailing component."@en .
+scene:usesFrame a rdf:Property ; rdfs:label "uses frame"@en ;
+  rdfs:comment "The effect frame IRI inside which a scene effect runs."@en .
+scene:valueImport a rdf:Property ; rdfs:label "value import"@en ;
+  rdfs:comment "An optional symbol name imported when a fixed prop value is written as an expression."@en .
+scene:valueImportFrom a rdf:Property ; rdfs:label "value import from"@en ;
+  rdfs:comment "The npm package name or module path supplying the symbol named by valueImport."@en .
+scene:valueIsExpression a rdf:Property ; rdfs:label "value is expression"@en ;
+  rdfs:comment "True when a fixed prop's literal value is emitted as a JSX expression instead of a quoted string or primitive."@en .
